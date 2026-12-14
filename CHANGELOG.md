@@ -9,9 +9,14 @@ The MCP shares its major.minor version with the
 major.minor matches your API. Patch versions move independently. Versions are recorded here when merged to `main`.
 Tagged releases publish the GHCR image and GitHub Release; npm publishing is a separate manual action.
 
-## Unreleased
+## 1.5.1 — 2026-12-14
 
-- Dependencies: lockfile `hono` 4.13.19 to 4.13.23 and `@hono/node-server` 2.1.8 to 2.1.11, which the SDK's `^4.11.4` and `^1.19.9 || ^2.0.5` ranges already allowed. `npm audit` reports no vulnerabilities.
+### Security
+- Lockfile `cross-spawn` 7.0.6 to 7.1.2, the SDK's transitive dependency (two high-severity advisories, fixed in 7.1.0 and 7.1.1). Fresh npm installs resolve it from the SDK's `^7.0.5` range; the lockfile and the container image now carry the fixed version.
+- Lockfile `minimatch` 11.0.8 to 11.0.13, a dev dependency under ESLint and typescript-eslint (low-severity advisory, fixed in 11.0.10). The copies nested under those packages are gone; one copy remains.
+- Lockfile `hono` 4.13.19 to 4.13.27 and `@hono/node-server` 2.1.8 to 2.1.11, which the SDK's `^4.11.4` and `^1.19.9 || ^2.0.5` ranges already allowed. `npm audit` reports no vulnerabilities.
+
+### Changed
 - Docs: browsing is on by default (`list_allowed_folders` with browsing off was described as the default); hidden
   allowed folders cannot be written (`hidden-path`; the folders page had said writes were allowed); MCP-local
   outputs are staged in `<output-root>/.subtitle-mcp-staging/`, not next to the destination; the README now says
