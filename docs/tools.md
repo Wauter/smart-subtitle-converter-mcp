@@ -6,7 +6,7 @@ sees are the authoritative, live version of this page (they include the allowed 
 
 | Tool | API endpoint | Purpose |
 |---|---|---|
-| `list_formats` | `GET /v1/formats` | Formats (id, name, extensions, read/write, text/binary); text and binary by default, `includeBinary: false` for text only; `writableOnly`, `limit` |
+| `list_formats` | `GET /v1/formats` | Formats (id, name, extensions, read/write, text/binary); text and binary by default, `includeBinary: false` for text only; `writableOnly`, `limit` (default 50). Common delivery formats (SRT, WebVTT, EBU STL, PAC, …) are listed first; when `truncated` is true, pass `query` or a higher `limit`. |
 | `list_presets` | `GET /v1/profiles` | Built-in and mounted presets, with validity and load errors |
 | `get_profile` | `GET /v1/profiles/{name}` | Raw and resolved preset JSON |
 | `validate_profile` | `POST /v1/profiles/validate` | Validate a profile (inline or `path`); pointer-level errors with hints |
@@ -17,8 +17,9 @@ sees are the authoritative, live version of this page (they include the allowed 
 | `list_files` | – (local) or `GET /v1/storage/list` | Unless `SUBTITLE_MCP_LIST_ENABLED=false`: one page of the files and sub-folders in a location |
 | `list_allowed_folders` | – (local), + `GET /v1/storage/locations` when browsing is on | The folders in effect, with `mode`, `source` and `state` ([folders-and-roots.md](folders-and-roots.md)); with browsing on, also the API's storage locations |
 
-`list_allowed_folders` stays registered even when paths are unavailable (empty folders, state none). With browsing
-off (the default) it covers MCP-local folders only, never API input/output URIs.
+`list_allowed_folders` stays registered even when paths are unavailable (empty folders, state none). Browsing is on
+by default. With browsing off (`SUBTITLE_MCP_LIST_ENABLED=false`) it covers MCP-local folders only, never API
+input/output URIs.
 
 ## Result format
 
